@@ -34,7 +34,8 @@ CNAME              # GitHub Pages custom domain
 ## Deployment (GitHub Pages)
 
 1. Push to the default branch of this repository.
-2. Repo **Settings → Pages**: source = default branch, root (`/`).
+2. Repo **Settings → Pages**: source = branch `production`, root (`/`). Work happens on `develop`; a release merges
+   into `production` (`team-tasks-manager/docs/how-to/rilasciare-una-versione.md`).
 3. Custom domain is set via the `CNAME` file (`timezones.bitsplitters.app`); add a
    `CNAME` DNS record for `timezones` pointing to `bitsplitters.github.io`.
 4. Enable **Enforce HTTPS** (required for the `.app` TLD, which is HSTS-preloaded).
