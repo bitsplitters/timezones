@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- La pagina è solo scura: il browser lo sa prima del CSS, così la pagina ancora vuota, le barre di scorrimento e i
+         controlli sono scuri (guida «dark-mode» di Modern Web Guidance). -->
+    <meta name="color-scheme" content="dark" />
     <title>Time Zone Picker — bitsplitters</title>
     <meta name="description" content="Find your IANA time zone: click your region on the map and it's copied automatically." />
     <link rel="canonical" href="https://timezones.bitsplitters.app/" />
@@ -23,10 +26,15 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/styles/bootstrap.min.css" />
+    <!-- Le tessere della mappa vengono da OpenStreetMap: la connessione si apre mentre la pagina carica. -->
+    <link rel="preconnect" href="https://tile.openstreetmap.org" />
+    <!-- I confini dei fusi (1,4 MB) li chiede map.js, che parte dopo Leaflet: col preload arrivano insieme a Leaflet,
+         non dopo. crossorigin perché fetch() li chiede in modalità cors: un preload senza andrebbe scaricato due volte. -->
+    <link rel="preload" href="/data/2023d-combined-simplified.json" as="fetch" crossorigin />
     <link rel="stylesheet" href="/styles/leaflet.css" />
-    <script src="/scripts/leaflet.js"></script>
     <link rel="stylesheet" href="styles/custom.css" />
+    <!-- defer: Leaflet non ferma più il disegno della pagina. map.js, defer anche lui, parte dopo, nell'ordine. -->
+    <script src="/scripts/leaflet.js" defer></script>
 </head>
 <body>
     <div class="tz-wrap">
@@ -43,7 +51,10 @@
                 <span class="flabel">Your time zone</span>
                 <div class="tz-current">
                     <span id="tz-value" class="tz-value">—</span>
-                    <span id="tz-copied" class="tz-copied">copied</span>
+                    <!-- Il bollino si vede e basta: gli screen reader lo leggevano sempre, anche senza copia. Per
+                         loro c'è tz-status, che dice «copied» solo quando si copia (guida «copy-button»). -->
+                    <span id="tz-copied" class="tz-copied" aria-hidden="true">copied</span>
+                    <span id="tz-status" class="sr-only" role="status"></span>
                 </div>
                 <p class="fhint">Hover to preview a region, click it to copy automatically.</p>
             </aside>
@@ -55,7 +66,7 @@
         </footer>
     </div>
 
-    <script src="scripts/map.js"></script>
+    <script src="scripts/map.js" defer></script>
     <!-- Il contatore delle visite (Cloudflare Web Analytics, F6 del piano marketing): senza cookie e senza
          niente salvato nel browser, come dice l'informativa (https://tasks.bitsplitters.app/privacy/).
          Il sito di Web Analytics è uno solo, bitsplitters.app, e vale per tutti i sottodomini: lo stesso

@@ -1,4 +1,6 @@
 :root {
+  /* Scura e basta: barre di scorrimento e controlli del browser scuri anche loro (guida «dark-mode»). */
+  color-scheme: dark;
   --ink: #0A0E16;
   --surface: #121826;
   --surface-2: #161E2E;
@@ -11,12 +13,21 @@
   --mono: ui-monospace, "Cascadia Code", "SF Mono", "Menlo", "Consolas", monospace;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
+/* Il poco che la pagina prendeva da Bootstrap, tolto il 2026-12-15: nessuna sua classe era usata, mentre i suoi 162 KB
+   fermavano il disegno della pagina. */
+*, *::before, *::after { box-sizing: border-box; }
 html, body {
   background: var(--ink) !important;
   color: var(--text);
   font-family: var(--sans);
+  line-height: 1.5;
   margin: 0;
   min-height: 100vh;
+}
+/* Testo per i soli screen reader: resta nel documento, quindi viene letto, ma non occupa spazio. */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
 .tz-wrap {
   max-width: 1200px; margin: 0 auto;
@@ -33,7 +44,7 @@ html, body {
 .tz-head h1 {
   font-family: var(--sans); font-weight: 750;
   font-size: clamp(1.8rem, 4.5vw, 2.8rem); letter-spacing: -.02em;
-  margin: 0 0 .6rem; color: var(--text); text-wrap: balance;
+  line-height: 1.2; margin: 0 0 .6rem; color: var(--text); text-wrap: balance;
 }
 .tz-head .sub { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted); max-width: 62ch; margin: 0; line-height: 1.55; }
 .tz-grid {

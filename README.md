@@ -13,8 +13,8 @@ link here so users can find and paste the exact time-zone identifier the bot exp
 - A [Leaflet](https://leafletjs.com/) map renders the IANA time-zone polygons from a
   simplified GeoJSON (`data/2023d-combined-simplified.json`).
 - The browser auto-detects your zone via `Intl.DateTimeFormat().resolvedOptions().timeZone`.
-- Click a zone on the map (or use the auto-detected one) and press **Copy** to copy the
-  IANA identifier to the clipboard.
+- Click a zone on the map and its IANA identifier is copied to the clipboard automatically
+  (the auto-detected zone is shown and highlighted, but not copied, until you click).
 
 No backend, no database, no tracking: it is a fully static site (HTML + CSS + JS + one GeoJSON).
 
@@ -24,7 +24,7 @@ No backend, no database, no tracking: it is a fully static site (HTML + CSS + JS
 index.html         # the page
 scripts/map.js     # Leaflet map + picker logic
 scripts/leaflet.js # vendored Leaflet 1.9.4
-styles/            # custom.css + vendored Leaflet/Bootstrap CSS
+styles/            # custom.css + vendored Leaflet CSS
 images/favicon.png
 data/2023d-combined-simplified.json  # time-zone polygons (loaded from /data at runtime)
 CNAME              # GitHub Pages custom domain
@@ -46,7 +46,6 @@ CNAME              # GitHub Pages custom domain
 ## Attributions
 
 - [Leaflet](https://leafletjs.com/) — BSD-2-Clause.
-- [Bootstrap](https://getbootstrap.com/) — MIT.
 - Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors — ODbL.
 - Time-zone boundary data derived from OpenStreetMap via
   [timezone-boundary-builder](https://github.com/evansiroky/timezone-boundary-builder) — ODbL.

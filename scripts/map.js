@@ -7,7 +7,7 @@ const MAP_MAX_ZOOM = 15;
 const GEOJSON_PATH = '../data/2023d-combined-simplified.json';
 const GEOJSON_TZID = 'tzid';
 const TILES_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-const TILES_COPYRIGHT_URL = 'http://www.openstreetmap.org/copyright';
+const TILES_COPYRIGHT_URL = 'https://www.openstreetmap.org/copyright';
 const TILES_ATTRIBUTION = `&copy; <a href="${TILES_COPYRIGHT_URL}">OpenStreetMap</a>`;
 
 // Styles
@@ -35,6 +35,7 @@ const ZONE_STYLE_SELECTED = {
 // Selectors
 let tzValueEl = document.getElementById('tz-value');
 let tzCopiedEl = document.getElementById('tz-copied');
+let tzStatusEl = document.getElementById('tz-status');
 
 // Variables
 let autoDetectedTimeZone;
@@ -44,6 +45,7 @@ let geoJsonLayer, tileLayer;
 let selectedZoneLayer;
 let hoveredZoneLayer;
 let copiedTimer;
+let lastStatus = '';
 
 init();
 
@@ -168,6 +170,16 @@ async function copyZone(tz) {
 
 function showCopied() {
     tzCopiedEl.classList.add('show');
+    // Screen readers: the status region speaks only now. VoiceOver skips a message equal to the previous one,
+    // even after the region was emptied, so a repeat gets an inaudible no-break space.
+    let message = 'copied';
+    if (message === lastStatus) message += '\u00A0';
+    lastStatus = message;
+    tzStatusEl.textContent = '';
+    requestAnimationFrame(() => (tzStatusEl.textContent = message));
     clearTimeout(copiedTimer);
-    copiedTimer = setTimeout(() => tzCopiedEl.classList.remove('show'), 1600);
+    copiedTimer = setTimeout(() => {
+        tzCopiedEl.classList.remove('show');
+        tzStatusEl.textContent = '';
+    }, 1600);
 }
