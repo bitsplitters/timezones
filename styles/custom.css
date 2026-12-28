@@ -5,11 +5,9 @@
   --surface: #121826;
   --surface-2: #161E2E;
   --line: #1E2636;
-  --line-2: #2A3547;
   --text: #E7EBF3;
   --muted: #8A94A7;
   --accent: #E9A44C;
-  --accent-bright: #F2B76B;
   --mono: ui-monospace, "Cascadia Code", "SF Mono", "Menlo", "Consolas", monospace;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
